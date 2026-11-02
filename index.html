@@ -82,6 +82,12 @@
 
             <!-- 星星積分與語音開關 -->
             <div class="flex items-center space-x-3">
+                <!-- 貓頭鷹博士 AI 助教快捷鍵 -->
+                <button onclick="openOwlDoctor()" title="詢問貓頭鷹博士" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-black shadow-sm transition-all btn-bounce">
+                    <span class="text-sm">🦉</span>
+                    <span class="hidden sm:inline">貓頭鷹博士</span>
+                </button>
+
                 <!-- 檢查更新按鈕 (後台發布後即時同步) -->
                 <button onclick="checkForUpdates(true)" id="update-btn" title="檢查最新詞庫更新" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200 text-xs font-bold shadow-sm transition-all btn-bounce">
                     <i id="update-icon" class="fa-solid fa-arrows-rotate"></i>
@@ -159,6 +165,29 @@
                     </span>
                 </div>
             </div>
+
+            <!-- 貓頭鷹博士 AI 國語助教推薦卡片 -->
+            <div onclick="openOwlDoctor()" class="mt-5 w-full max-w-4xl px-2 cursor-pointer btn-bounce">
+                <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 rounded-2xl p-4 sm:p-5 text-white shadow-lg flex items-center justify-between hover:shadow-xl transition-all border border-amber-300">
+                    <div class="flex items-center space-x-3.5">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl shadow-inner backdrop-blur-sm">
+                            🦉
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <h3 class="text-lg sm:text-xl font-black tracking-wide">貓頭鷹博士 · AI 國語線上查詢</h3>
+                                <span class="bg-white text-amber-700 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">即問即答</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-amber-50 mt-1">遇到不懂的詞語、造句或成語典故？點我直接向貓頭鷹博士提問！</p>
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex items-center space-x-1.5 bg-white/25 px-4 py-2 rounded-xl text-xs font-black backdrop-blur-sm">
+                        <span>開啟查詢</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </div>
+            </div>
+
             <!-- 課本單元篩選器 (支援完整 7 課 + 聯絡簿成語共 261 詞) -->
             <div class="mt-8 bg-white/90 backdrop-blur p-4 rounded-2xl shadow-sm border border-slate-200 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-1.5 justify-center">
@@ -372,8 +401,8 @@
                 👉 點擊左側「圈詞」，再點擊右側對應的「白話意思」，配對成功即可消除！
             </p>
 
-            <!-- 兩欄配對區 (iPad 左右雙欄對戰模式) -->
-            <div class="grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-3xl">
+            <!-- 兩欄配對區 (iPad 左右雙欄對戰模式，字體適配長詞防跑版) -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-6 w-full max-w-3xl">
                 <!-- 左欄：詞彙 -->
                 <div id="match-words-col" class="flex flex-col gap-3">
                     <!-- JS 動態插入詞彙卡 -->
@@ -423,17 +452,77 @@
             <span id="update-toast-msg" class="text-xs sm:text-sm font-bold">已是最新版本！</span>
         </div>
 
+        <!-- 貓頭鷹博士查詢彈出視窗 (Modal) -->
+        <div id="owl-doctor-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-2 sm:p-4">
+            <div class="bg-white rounded-3xl w-full max-w-4xl h-[88vh] flex flex-col shadow-2xl border-4 border-amber-300 overflow-hidden">
+                <!-- 彈窗頂部工具列 -->
+                <div class="bg-gradient-to-r from-amber-400 to-orange-400 px-4 py-3 text-white flex items-center justify-between flex-shrink-0">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">🦉</span>
+                        <div>
+                            <h3 class="font-black text-sm sm:text-base leading-tight">貓頭鷹博士 AI 國語助教</h3>
+                            <p class="text-[10px] text-amber-100 font-semibold">隨時查詢詞義、生字與造句</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <a href="https://edupedia-test.botrun.ai" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all flex items-center space-x-1" title="另開全螢幕分頁">
+                            <i class="fa-solid fa-external-link-alt text-[10px]"></i>
+                            <span class="hidden sm:inline">新分頁打開</span>
+                        </a>
+                        <button onclick="closeOwlDoctor()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm font-black transition-all btn-bounce" title="關閉視窗">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- 嵌入內容 (iframe) -->
+                <div class="flex-1 w-full h-full relative bg-slate-50">
+                    <iframe id="owl-doctor-frame" src="" class="w-full h-full border-0" allow="clipboard-read; clipboard-write"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- 免責宣告彈出視窗 (Disclaimer Modal) -->
+        <div id="disclaimer-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl border-2 border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                    <div class="flex items-center space-x-2 text-slate-800">
+                        <i class="fa-solid fa-scale-balanced text-indigo-500 text-lg"></i>
+                        <h3 class="text-base font-black">免責與非營利使用宣告</h3>
+                    </div>
+                    <button onclick="closeDisclaimer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-sm font-bold transition-all btn-bounce">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-600 leading-relaxed space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <p class="font-bold text-slate-800">【免責宣告】</p>
+                    <p>本專案為家長自製之非營利個人家庭教育輔助工具，旨在協助學童課後溫習中文詞彙。系統內之詞義解說、例句及測驗題型均為自行編寫，非任何出版社之官方複製品。本站不進行任何商業營利行為。若有任何版權疑慮，請聯繫管理者進行調整或移除。</p>
+                </div>
+                <button onclick="closeDisclaimer()" class="mt-5 w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs transition-all btn-bounce shadow-sm">
+                    我知道了
+                </button>
+            </div>
+        </div>
+
     </main>
 
-    <!-- 底部版權與激勵文字 -->
-    <footer class="text-center py-3 text-xs text-slate-400 border-t border-slate-100 bg-white/50">
-        五年級語文自主學習 · iPad 最佳解析度適配 · 寓教於樂
+    <!-- 底部版權與激勵文字 (含免責宣告連結) -->
+    <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-100 bg-white/50 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+            <span>五年級語文自主學習 · iPad 最佳解析度適配 · 寓教於樂</span>
+            <span class="hidden sm:inline text-slate-300">|</span>
+            <button onclick="openDisclaimer()" class="text-indigo-500 hover:text-indigo-700 underline font-semibold flex items-center gap-1 cursor-pointer">
+                <i class="fa-solid fa-shield-halved text-[11px]"></i>免責宣告
+            </button>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1.5 max-w-2xl mx-auto line-clamp-1 sm:line-clamp-none">
+            本專案為家長自製之非營利個人家庭教育輔助工具，不進行任何商業營利行為。
+        </p>
     </footer>
 
     <!-- 音效庫與遊戲邏輯腳本 -->
     <script>
         /* -------------------------------------------------------------
-           1. 圈詞題庫資料 (全新 6 課 192 詞 + 聯絡簿成語 37 詞，共 229 詞完整收錄)
+           1. 圈詞題庫資料 (第1~7課共224詞 + 第8課聯絡簿成語37詞，總計261詞完整收錄)
            ------------------------------------------------------------- */
         const VOCAB_DATABASE = [
             // ================= 第 1 課（32 詞） =================
@@ -532,7 +621,7 @@
             { id: 325, lesson: 3, word: "偷看答案", pinyin: "ㄊㄡ ㄎㄢˋ ㄉㄚˊ ㄢˋ", hint: "考試時眼睛斜斜飄向隔壁同學的卷子，心虛得心跳怦怦跳", keyChar: "偷 (暗中窺看)", meaning: "暗中不道德地窺視標準解答以作弊。", example: "考試時要誠實應答，絕不可為了分數而（偷看答案）。", blankSentence: "做課堂練習要靠自己動腦思考，隨便（　　　　）是無法真正學會的。" },
             { id: 326, lesson: 3, word: "蹦跳踢毽子", pinyin: "ㄅㄥˋ ㄊㄧㄠˋ ㄊㄧ ㄐㄧㄢˋ ㄗˇ", hint: "下課在走廊單腳彈跳，把彩色羽毛的毽子踢得上下翻飛不落地", keyChar: "毽 (羽毛羽毽)", meaning: "雀躍跳動並用雙腳熟練踢接羽毛毽子遊戲。", example: "下課鐘聲一響，操場上到處都是小朋友（蹦跳踢毽子）的歡樂身影。", blankSentence: "古時候的孩童在廟埕前（　　　　　），展現靈活的肢體身段。" },
             { id: 327, lesson: 3, word: "心生忌妒", pinyin: "ㄒㄧㄣ ㄕㄥ ㄐㄧˋ ㄉㄨˋ", hint: "看到別人的新球鞋比自己帥，心裡酸溜溜像喝了檸檬汁一樣眼紅", keyChar: "忌 (嫉妒眼紅)", meaning: "內心產生猜忌、眼紅他人優異的心態。", example: "看到好友獲得榮譽獎章，我們要真誠祝賀，不可（心生忌妒）。", blankSentence: "狹隘的競爭心態容易讓人（　　　　），進而破壞團隊和諧。" },
-            { id: 328, lesson: 3, word: "批評指教", pinyin: "ㄆㄧ 機 ㄆㄧㄥˊ ㄓˇ ㄐㄧㄠˋ", hint: "演講完畢站在講台前深深鞠躬說「請各位老師同學給我寶貴意見」", keyChar: "指 (指正教誨)", meaning: "謙虛請求他人指出缺點並給予指導修正。", example: "這份小組報告尚有不完備處，還請大家多加（批評指教）。", blankSentence: "演講結束後，主講人格外感謝在座教授提出的寶貴（　　　　）。" },
+            { id: 328, lesson: 3, word: "批評指教", pinyin: "ㄆㄧ ㄆㄧㄥˊ ㄓˇ ㄐㄧㄠˋ", hint: "演講完畢站在講台前深深鞠躬說「請各位老師同學給我寶貴意見」", keyChar: "指 (指正教誨)", meaning: "謙虛請求他人指出缺點並給予指導修正。", example: "這份小組報告尚有不完備處，還請大家多加（批評指教）。", blankSentence: "演講結束後，主講人格外感謝在座教授提出的寶貴（　　　　）。" },
             { id: 329, lesson: 3, word: "橡膠材質", pinyin: "ㄒㄧㄤˋ ㄐㄧㄠ ㄘㄞˊ ㄓˊ", hint: "輪胎與雨鞋摸起來軟彈防水又有韌性、耐磨不怕水泡的原料", keyChar: "質 (質料性質)", meaning: "具有彈性、防水耐磨的天然或合成橡膠原料製品。", example: "雨鞋底部採用防滑耐磨的（橡膠材質），下雨天不易滑倒。", blankSentence: "這顆籃球表面採用防潑水（　　　　），抓握手感非常紮實。" },
             { id: 330, lesson: 3, word: "牆壁塗鴉", pinyin: "ㄑㄧㄤˊ ㄅㄧˋ ㄊㄨˊ ㄧㄚ", hint: "手拿彩色蠟筆在客廳白色大牆面上隨意亂塗畫小人塗抹", keyChar: "塗 (塗畫亂畫)", meaning: "在建築牆壁上任意塗寫或彩繪圖案。", example: "在公共設施的（牆壁塗鴉）是缺乏公德心的違規行為。", blankSentence: "文化特區規劃了合法畫布，鼓勵街頭藝術家盡情發揮（　　　　）創意。" },
             { id: 331, lesson: 3, word: "山脈屏障", pinyin: "ㄕㄢ ㄇㄞˋ ㄆㄧㄥˊ ㄓㄤˋ", hint: "中央山脈像巨大盾牌，把太平洋吹來的強烈颱風狂風擋在山外", keyChar: "屏 (屏風遮蔽)", meaning: "連綿起伏的山脈形成阻擋風雨或外敵的天然遮蔽護盾。", example: "中央山脈宛如一道巨大的（山脈屏障），減弱了颱風的破壞力。", blankSentence: "這座群山形成的天然（　　　　），阻擋了來自北方的強烈寒流風雪。" },
@@ -588,7 +677,7 @@
             { id: 513, lesson: 5, word: "臨門一腳", pinyin: "ㄌㄧㄣˊ ㄇㄣˊ ㄧ ㄐㄧㄠˇ", hint: "足球踢到門柱前，前鋒在最後一秒飛身一補踢進球門反超比分", keyChar: "臨 (緊要關頭)", meaning: "在最關鍵、即將成功的時刻補上決定勝負的最重要一步。", example: "這項採購企劃全靠董事長的（臨門一腳），終於順利簽約敲定。", blankSentence: "球隊一路拚搏打進總決賽，最後只差（　　　　）就能捧起總冠軍金盃。" },
             { id: 514, lesson: 5, word: "太魯閣國家公園", pinyin: "ㄊㄞˋ ㄌㄨˇ ㄍㄜˊ ㄍㄨㄛˊ ㄐㄧㄚ ㄍㄨㄥ ㄩㄢˊ", hint: "台灣花蓮擁有世界級大理石峭壁、九曲洞與燕子口的國家級風景區", keyChar: "園 (國家景區)", meaning: "台灣著名國家公園，以雄偉壯麗的大理石峽谷景觀聞名全球。", example: "（太魯閣國家公園）的大理石峽谷景觀，吸引了無數國際觀光客前來。", blankSentence: "暑假期間全家造訪（　　　　　　　），親身體驗白楊步道水濂洞的清涼。" },
             { id: 515, lesson: 5, word: "臉頰凹陷", pinyin: "ㄌㄧㄢˇ ㄐㄧㄚˊ ㄠ ㄒㄧㄢˋ", hint: "生了一場大病瘦成皮包骨，兩側臉蛋深縮進去露出骨頭輪廓", keyChar: "凹 (凹入深陷)", meaning: "臉部兩頰因消瘦、疲憊或年老而向內深陷。", example: "經過連日大病，他面容憔悴、（臉頰凹陷），令人心疼不已。", blankSentence: "沙漠探險家在經歷了長達一個月的缺水跋涉後，個個（　　　　）、神情疲憊。" },
-            { id: 516, lesson: 5, word: "陶醉著迷", pinyin: "ㄊㄠˊ ㄗㄨㄟˋ ㄓㄠˊ ㄇㄧˊ", hint: "戴上耳機閉著眼聽莫札特古典音樂，整個人像躺在雲端一樣沉迷不願醒來", keyChar: "醉 (深陷沉醉)", meaning: "深深沉浸在某種美妙美好的氛圍或境界中無法自拔。", example: "全場觀眾都（陶醉著迷）在小提琴大師優美動人的旋律裡。", blankSentence: "讀著這本扣人心弦的奇幻小說，弟弟整個人（　　　　），忘了該睡覺。" },
+            { id: 516, lesson: 5, word: "陶醉著迷", pinyin: "ㄊㄠˊ ㄗㄨㄟˋ ㄓㄠˊ ㄇㄧˊ", hint: "戴上耳機閉著眼看莫札特古典音樂，整個人像躺在雲端一樣沉迷不願醒來", keyChar: "醉 (深陷沉醉)", meaning: "深深沉浸在某種美妙美好的氛圍或境界中無法自拔。", example: "全場觀眾都（陶醉著迷）在小提琴大師優美動人的旋律裡。", blankSentence: "讀著這本扣人心弦的奇幻小說，弟弟整個人（　　　　），忘了該睡覺。" },
             { id: 517, lesson: 5, word: "大刀闊斧", pinyin: "ㄉㄚˋ ㄉㄠ ㄎㄨㄛˋ ㄈㄨˇ", hint: "大斧頭用力砍斷雜木開路，比喻做事毫不手軟、徹底整頓大改造", keyChar: "斧 (果斷改革)", meaning: "比喻處事果斷、有魄力，進行全面且深入的大規模改革興革。", example: "新任校長上任後，（大刀闊斧）地推動雙語教育與數位校園建設。", blankSentence: "政府宣布（　　　　）整頓老舊市容，拆除多年違章建築以拓寬街道。" },
             { id: 518, lesson: 5, word: "喚醒記憶", pinyin: "ㄏㄨㄢˋ ㄒㄧㄥˇ ㄐㄧˋ ㄧˋ", hint: "翻開泛黃的幼稚園畢業相簿，小時候跟朋友挖沙的畫面立刻全跳回腦海", keyChar: "喚 (召喚喚起)", meaning: "重新引發、喚起深藏在心底的過去記憶。", example: "這首童年耳熟能詳的民謠，再度（喚醒記憶）深處的美好時光。", blankSentence: "撫摸著老爺爺留下的懷錶，老照片頓時（　　　　）了當年的深厚親情。" },
             { id: 519, lesson: 5, word: "含苞蓓蕾", pinyin: "ㄏㄢˊ ㄅㄠ ㄅㄟˋ ㄌㄟˇ", hint: "玫瑰花還沒盛開，綠色萼片緊緊包裹著紅色小花骨朵，隨時準備綻放", keyChar: "蕾 (含苞未放)", meaning: "含苞未開放的花骨朵、花苞；常比喻青春洋溢的少年少女。", example: "春雨過後，花園裡的玫瑰綻放出無數嬌嫩的（含苞蓓蕾）。", blankSentence: "櫻花枝頭點綴著一顆顆粉嫩的（　　　　），預告著春天的腳步將近。" },
@@ -1350,7 +1439,7 @@
 
             wordsList.forEach(item => {
                 const card = document.createElement('div');
-                card.className = "p-4 bg-white border-2 border-indigo-200 rounded-2xl shadow-sm text-center font-black text-slate-800 text-lg cursor-pointer transition-all btn-bounce hover:border-indigo-400";
+                card.className = "p-3.5 sm:p-4 bg-white border-2 border-indigo-200 rounded-2xl shadow-sm text-center font-black text-slate-800 text-sm sm:text-base md:text-lg break-keep cursor-pointer transition-all btn-bounce hover:border-indigo-400 flex items-center justify-center min-h-[64px]";
                 card.innerText = item.word;
                 card.dataset.id = item.id;
                 card.onclick = () => selectMatchWord(card, item.id);
@@ -1359,7 +1448,7 @@
 
             defsList.forEach(item => {
                 const card = document.createElement('div');
-                card.className = "p-3.5 bg-white border-2 border-amber-200 rounded-2xl shadow-sm font-bold text-slate-700 text-xs sm:text-sm leading-snug cursor-pointer transition-all btn-bounce hover:border-amber-400";
+                card.className = "p-3 sm:p-3.5 bg-white border-2 border-amber-200 rounded-2xl shadow-sm font-bold text-slate-700 text-xs sm:text-sm leading-snug cursor-pointer transition-all btn-bounce hover:border-amber-400 flex items-center min-h-[64px]";
                 card.innerText = item.meaning;
                 card.dataset.id = item.id;
                 card.onclick = () => selectMatchDef(card, item.id);
@@ -1443,6 +1532,48 @@
            7. 檢查與強制更新機制 (防 iPad 快取)
            ------------------------------------------------------------- */
         let isUpdating = false;
+
+        /* -------------------------------------------------------------
+           7.0 免責宣告視窗控制器
+           ------------------------------------------------------------- */
+        function openDisclaimer() {
+            const modal = document.getElementById('disclaimer-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                playTone(450, 'sine', 0.05);
+            }
+        }
+
+        function closeDisclaimer() {
+            const modal = document.getElementById('disclaimer-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        /* -------------------------------------------------------------
+           7.1 貓頭鷹博士 AI 查詢控制器
+           ------------------------------------------------------------- */
+        function openOwlDoctor() {
+            const modal = document.getElementById('owl-doctor-modal');
+            const frame = document.getElementById('owl-doctor-frame');
+            if (modal && frame) {
+                // 若尚未載入網址，則動態賦予 src 避免初始加載過多流量
+                if (!frame.src || frame.src === 'about:blank' || !frame.src.includes('edupedia-test.botrun.ai')) {
+                    frame.src = 'https://edupedia-test.botrun.ai';
+                }
+                modal.classList.remove('hidden');
+                playTone(550, 'sine', 0.08);
+            }
+        }
+
+        function closeOwlDoctor() {
+            const modal = document.getElementById('owl-doctor-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                playTone(380, 'sine', 0.05);
+            }
+        }
 
         function showUpdateToast(msg, iconClass = "fa-solid fa-circle-check text-emerald-400", duration = 2500) {
             const toast = document.getElementById('update-toast');
