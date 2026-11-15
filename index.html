@@ -192,15 +192,16 @@
             <div class="mt-8 bg-white/90 backdrop-blur p-4 rounded-2xl shadow-sm border border-slate-200 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-1.5 justify-center">
                     <span class="text-xs font-black text-slate-500 mr-1"><i class="fa-solid fa-book-open mr-1"></i>課次選擇：</span>
-                    <button onclick="filterLesson('all', this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">全部 261 詞</button>
+                    <button onclick="filterLesson('all', this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">全部 293 詞</button>
                     <button onclick="filterLesson(1, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 1 課</button>
                     <button onclick="filterLesson(2, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 2 課</button>
                     <button onclick="filterLesson(3, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 3 課</button>
                     <button onclick="filterLesson(4, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 4 課</button>
                     <button onclick="filterLesson(5, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 5 課</button>
                     <button onclick="filterLesson(6, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 6 課</button>
-                    <button onclick="filterLesson(7, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 7 課 (32詞)</button>
-                    <button onclick="filterLesson(8, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">聯絡簿成語 (37詞)</button>
+                    <button onclick="filterLesson(7, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 7 課</button>
+                    <button onclick="filterLesson(8, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">第 8 課</button>
+<button onclick="filterLesson(9, this)" class="lesson-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">聯絡簿成語 (37詞)</button>
                 </div>
                 <!-- 快速搜尋圈詞 -->
                 <div class="relative w-full sm:w-60">
@@ -763,7 +764,41 @@
             { id: 731, lesson: 7, word: "意志堅定", pinyin: "ㄧˋ ㄓˋ ㄐㄧㄢ ㄉㄧㄥˋ", hint: "大風大雨吹過來像大岩石一樣站得穩穩的，下定決心絕不退縮半步", keyChar: "堅 (堅定不移)", meaning: "心意態度極為堅決，毫不動搖猶豫，具備強大毅力。", example: "只要（意志堅定）、勤奮努力，再險峻的難關也阻擋不了前進的腳步。", blankSentence: "在長達一年的復健過程中，他憑著（　　　　）的信念，終於重新站了起來。" },
             { id: 732, lesson: 7, word: "堅持到底", pinyin: "ㄐㄧㄢ ㄔˊ ㄉㄠˋ ㄉㄧˇ", hint: "馬拉松跑到最後一公里滿頭大汗雙腿發酸，咬緊牙關一定要衝過終點線", keyChar: "底 (抵達終點)", meaning: "執著堅守自己的信念與行動直到最後，中途絕不放棄放棄。", example: "馬拉松比賽最考驗選手的耐力，唯有（堅持到底）的人才能品嚐完賽榮耀。", blankSentence: "科研團隊歷經數百次失敗依然（　　　　），最終迎來了劃時代的發明誕生。" },
 
-            // ================= 第 8 課：聯絡簿成語精選（37 詞） =================
+            // ================= 第 8 課（32 詞） =================
+            { id: 801, lesson: 8, word: "離鄉背井", pinyin: "ㄌㄧˊ ㄒㄧㄤ ㄅㄟˋ ㄐㄧㄥˇ", hint: "背著行囊離開老家故鄉的水井，到遙遠陌生的大城市打拚", keyChar: "背 (背棄遠離)", meaning: "離開家鄉故土，前往異鄉謀生或生活。", example: "為了給家人更好的生活，叔叔年輕時（離鄉背井）到國外工作。", blankSentence: "許多青年（    ）到大都市奮鬥，每逢佳節格外思念家鄉。" },
+            { id: 802, lesson: 8, word: "鮭魚返鄉", pinyin: "ㄍㄨㄟ ㄩˊ ㄈㄢˇ ㄒㄧㄤ", hint: "長大的大鮭魚游過千里大海逆流跳瀑布，回到出生河流產卵", keyChar: "返 (返回回歸)", meaning: "鮭魚游回出生地繁衍；比喻外出打拚有成的遊子回到家鄉貢獻服務。", example: "地方政府推動青年創業方案，吸引不少優秀人才（鮭魚返鄉）。", blankSentence: "他在科技業奮鬥多年後決定（    ），回老家開設有機農場。" },
+            { id: 803, lesson: 8, word: "香氣撲鼻", pinyin: "ㄒㄧㄤ ㄑㄧˋ ㄆㄨ ㄅㄧˊ", hint: "剛出爐的烤麵包一掀開烤箱門，濃郁奶油香味直接迎面衝進鼻孔裡", keyChar: "撲 (迎面撲來)", meaning: "芬芳濃郁的香氣迎面衝入鼻中，令人垂涎欲滴。", example: "走進麵包坊，陣陣剛出爐的肉桂捲（香氣撲鼻），讓人食指大動。", blankSentence: "廚房裡傳來媽媽燉牛肉的（    ），弟弟迫不及待跑來盛飯。" },
+            { id: 804, lesson: 8, word: "螺旋槳", pinyin: "ㄌㄨㄛˊ ㄒㄩㄢˊ ㄐㄧㄤˇ", hint: "直升機或小飛機頭上像大電風扇一樣飛速旋轉推進前進的葉片", keyChar: "槳 (推進划槳)", meaning: "裝於船舶或飛機上，由葉片旋轉產生強大推進力的機械裝置。", example: "小飛機的（螺旋槳）快速轉動，帶著機身衝向藍天。", blankSentence: "救難直升機頂部的（   ）轟鳴作響，在空中盤旋展開搜救。" },
+            { id: 805, lesson: 8, word: "陀螺", pinyin: "ㄊㄨㄛˊ ㄌㄨㄛˊ", hint: "用棉繩緊緊纏繞木製圓錐玩具，用力往地上一抽飛速旋轉不倒", keyChar: "陀 (旋轉轉體)", meaning: "圓錐形、底部有鐵尖，用繩抽打或手撚使其在地面高速旋轉的童玩。", example: "下課時，同學們在走廊空地比誰的木製（陀螺）轉得最久。", blankSentence: "民俗技藝團的師傅能在細繩上精準接住旋轉中的（  ），技驚四座。" },
+            { id: 806, lesson: 8, word: "向日葵", pinyin: "ㄒㄧㄤˋ ㄖˋ ㄎㄨㄟˊ", hint: "像金色大笑臉的大黃花，太陽在哪裡花盤就轉向哪裡看", keyChar: "葵 (向光草花)", meaning: "菊科草本植物，頭狀花序碩大且具向光性，花常隨太陽轉動，種子可榨油或食用。", example: "夏日的田野上盛開著金黃耀眼的（向日葵），像一片金色海洋。", blankSentence: "微風吹拂花田，一朵朵朝氣蓬勃的（   ）迎著朝陽綻放笑容。" },
+            { id: 807, lesson: 8, word: "人口稠密", pinyin: "ㄖㄣˊ ㄎㄡˇ ㄔㄡˊ ㄇㄧˋ", hint: "每走一步就撞到人，大樓一棟棟緊挨著住滿了人，擠得密密麻麻", keyChar: "稠 (繁多聚集)", meaning: "居住的人口極多、密度極高，聚集密集。", example: "台北信義商圈是（人口稠密）的繁華都會區，交通十分繁忙。", blankSentence: "在（    ）的住宅區應注意居家防火安全，保持逃生巷道暢通。" },
+            { id: 808, lesson: 8, word: "黏稠", pinyin: "ㄋㄧㄢˊ ㄔㄡˊ", hint: "濃郁的蜂蜜倒出來像厚厚的金黃絲綢一樣慢慢滑落，又黏又濃", keyChar: "稠 (濃稠濃郁)", meaning: "液體水分少、黏性強且濃度極高。", example: "這鍋麥芽糖熬煮得十分（黏稠），攪拌起來相當費力。", blankSentence: "濃湯經過慢火煨煮呈現出（  ）的質地，口感非常滑順香醇。" },
+            { id: 809, lesson: 8, word: "在天際盤旋", pinyin: "ㄗㄞˋ ㄊㄧㄢ ㄐㄧˋ ㄆㄢˊ ㄒㄩㄢˊ", hint: "老鷹張開大翅膀在高高的藍天雲朵邊緣，一圈又一圈優雅繞圈飛翔", keyChar: "盤 (迴環繞圈)", meaning: "鳥類或飛行器在遙遠的天空邊際來回繞圈飛行。", example: "一隻雄偉的老鷹展翅（在天際盤旋），俯瞰著廣闊的草原搜尋獵物。", blankSentence: "救護直升機（     ），尋找適合降落的平坦安全區域。" },
+            { id: 810, lesson: 8, word: "麥芽糖", pinyin: "ㄇㄞˋ ㄧㄚˊ ㄊㄤˊ", hint: "用兩根小木棍捲起金黃色黏牙甜糖，甜滋滋還能吹成糖葫蘆", keyChar: "芽 (大麥發芽)", meaning: "由發芽大麥中的澱粉酶催化澱粉分解製成的黏稠金黃色糖漿甜食。", example: "老爺爺用兩支竹籤捲起香甜的（麥芽糖），引來小朋友圍觀購買。", blankSentence: "古法手工熬製的（   ）甜而不膩，是許多長輩懷念的童年滋味。" },
+            { id: 811, lesson: 8, word: "韻律感", pinyin: "ㄩㄣˋ ㄌㄩˋ ㄍㄢˇ", hint: "音樂鼓點咚咚咚響起，身體自然跟著節奏有彈性地輕快擺動", keyChar: "韻 (音樂節奏)", meaning: "動作、語言或音樂呈現出高低起伏、有節奏律動的協調美感。", example: "她的舞蹈動作極具（韻律感），每一個節拍都踩得恰到好處。", blankSentence: "詩歌朗讀要抑揚頓挫，才能展現文字特有的（   ）與情感層次。" },
+            { id: 812, lesson: 8, word: "楚河漢界", pinyin: "ㄔㄨˇ ㄏㄜˊ ㄏㄢˋ ㄐㄧㄝˋ", hint: "象棋棋盤中間那條誰也不能輕易越過的大界線，比喻界線劃得清清楚楚", keyChar: "界 (界限劃分)", meaning: "原指項羽與劉邦相持的鴻溝界線；比喻界限分明、互不相犯的對立分野。", example: "這張雙人書桌中間劃了一條（楚河漢界），誰也不許越界堆放課本。", blankSentence: "兩家公司在技術專利上各自劃出（    ），井水不犯河水。" },
+            { id: 813, lesson: 8, word: "軟硬兼施", pinyin: "ㄖㄨㄢˇ ㄧㄥˋ ㄐㄧㄢ ㄕ", hint: "一邊給香甜糖果溫柔哄勸，一邊嚴肅提醒不聽話就處罰，兩招一起來", keyChar: "施 (施展運用)", meaning: "溫和勸誘與強硬手段同時並用，以達到特定目的。", example: "為了讓弟弟乖乖吃藥，媽媽（軟硬兼施），好不容易才讓他吞下去。", blankSentence: "談判代表在合約協商中（    ），終於促使對方做出重大讓步。" },
+            { id: 814, lesson: 8, word: "麥克風", pinyin: "ㄇㄞˋ ㄎㄜˋ ㄈㄥ", hint: "握在手上的金屬黑棒棒，對著它說話就能透過大喇叭把聲音放大傳全場", keyChar: "風 (音譯傳聲)", meaning: "將聲音震動轉換為電信號放大的擴音收音器材。", example: "校長拿起（麥克風），向全體師生宣布運動會即將正式開幕。", blankSentence: "演講者在台上調整好（   ）的高度，神態自若地開始發表心得。" },
+            { id: 815, lesson: 8, word: "生硬不熟練", pinyin: "ㄕㄥ ㄧㄥˋ ㄅㄨˋ ㄕㄡˊ ㄌㄧㄢˋ", hint: "剛學彈吉他手指按弦卡卡的像機器人，彈出來的音斷斷續續很生疏", keyChar: "生 (生疏乾硬)", meaning: "因缺乏練習而顯得動作生疏、僵硬笨拙且不純熟。", example: "他第一次上台主持節目，口條顯得有些（生硬不熟練）。", blankSentence: "剛接觸這套繪圖軟體的學徒動作（     ），需要多加練習熟悉功能。" },
+            { id: 816, lesson: 8, word: "紀律嚴明", pinyin: "ㄐㄧˋ ㄌㄩˋ ㄧㄢˊ ㄇㄧㄥˊ", hint: "儀隊士兵步調如同一人，號令一響整齊劃一，規定嚴格絲毫不亂", keyChar: "明 (分明嚴整)", meaning: "法規紀律極其嚴格嚴整、賞罰分明。", example: "這支登山隊伍（紀律嚴明），所有隊員都嚴格遵守安全登山規範。", blankSentence: "一支戰無不勝的軍隊，不僅要有高昂士氣，更必須（    ）。" },
+            { id: 817, lesson: 8, word: "被人看扁", pinyin: "ㄅㄟˋ ㄖㄣˊ ㄎㄢˋ ㄅㄧㄢˇ", hint: "被別人小瞧說「你這小個子肯定投不進籃框」，看不起你的實力", keyChar: "扁 (輕視壓低)", meaning: "遭受他人輕視、小看、鄙薄其能力或價值。", example: "我們要努力充實自我展現真本領，絕不可輕易（被人看扁）。", blankSentence: "他雖然身材瘦小但爆發力驚人，在跑步場上從不（    ）。" },
+            { id: 818, lesson: 8, word: "維蘇威火山", pinyin: "ㄨㄟˊ ㄙㄨ ㄨㄟ ㄏㄨㄛˇ ㄕㄢ", hint: "義大利那座古代大噴發把龐貝古城整座埋在厚厚火山灰下的歷史活火山", keyChar: "維 (山名音譯)", meaning: "位於歐洲義大利那不勒斯灣畔的著名活火山，曾於公元79年噴發掩埋龐貝城。", example: "著名的龐貝古城遺址，就是因為（維蘇威火山）爆發而被深埋地底。", blankSentence: "地質學者長期監測（     ）的地熱變化，評估未來噴發風險。" },
+            { id: 819, lesson: 8, word: "窯烤披薩", pinyin: "ㄧㄠˊ ㄎㄠˇ ㄆㄧ ㄙㄚˋ", hint: "放在紅磚大窯爐裡用木柴柴火高溫烤出帶有焦香脆皮的義式起司圓餅", keyChar: "窯 (磚窯柴燒)", meaning: "放入以木柴生火的高溫耐火磚窯中烘烤而成的傳統風味披薩薄餅。", example: "這家義大利餐館主打柴燒（窯烤披薩），餅皮香脆且散發淡淡柴香。", blankSentence: "師傅熟練地用長木鏟將（    ）送入紅磚窯爐，幾分鐘便香氣四溢。" },
+            { id: 820, lesson: 8, word: "多采多姿", pinyin: "ㄉㄨㄛ ㄘㄞˇ ㄉㄨㄛ ㄗ", hint: "像萬花筒旋轉一樣，生活充滿了露營、畫畫、學音樂等豐富精彩的樂趣", keyChar: "姿 (姿態豐富)", meaning: "形容姿態、樣式色彩極其豐富多彩、充滿變化。", example: "豐富的課外社團活動，讓小學生的校園生活變得（多采多姿）。", blankSentence: "海底珊瑚礁世界棲息著形形色色的熱帶魚，景致（    ）。" },
+            { id: 821, lesson: 8, word: "瑜伽", pinyin: "ㄩˊ ㄐㄧㄚ", hint: "鋪上軟墊調整呼吸，把身體溫柔伸展扭動出優美姿勢的放鬆身心運動", keyChar: "伽 (身心連結)", meaning: "源自古印度的身心修練方法，結合體位呼吸以調養身心靈平衡。", example: "媽媽每天清晨在陽台上做半小時（瑜伽），保持身體柔韌放鬆。", blankSentence: "練習（  ）不僅能舒緩疲倦僵硬的肌肉，更能沉澱浮躁焦慮的心靈。" },
+            { id: 822, lesson: 8, word: "頑強抵抗", pinyin: "ㄨㄢˊ ㄑㄧㄤˊ ㄉㄧˇ ㄎㄤˋ", hint: "城堡守軍彈盡糧絕依然咬牙拿起盾牌死守城門，絕不後退一步", keyChar: "頑 (頑健剛強)", meaning: "堅決頑固且極其強烈地對抗反抗，毫不屈服軟弱。", example: "守城軍隊在敵軍圍攻下進行（頑強抵抗），終於盼來援軍馳援。", blankSentence: "面對強悍對手的猛烈攻勢，客隊在最後一節（    ），奮戰到最後一秒。" },
+            { id: 823, lesson: 8, word: "筋疲力竭", pinyin: "ㄐㄧㄣ ㄆㄧˊ ㄌㄧˋ ㄐㄧㄝˊ", hint: "跑完三千公尺長跑，整個人肌肉酸痛像被掏空，雙腿發軟直接躺平", keyChar: "竭 (耗盡竭盡)", meaning: "全身筋肉疲勞、體力完全耗盡，形容極度疲憊不堪。", example: "歷經一整天激烈的運動會競賽，大家回到家都（筋疲力竭）倒頭就睡。", blankSentence: "搜救隊員頂著暴風雨搜救失聯遊客，連續奮戰十八小時已（    ）。" },
+            { id: 824, lesson: 8, word: "橡皮筋", pinyin: "ㄒㄧㄤˋ ㄆㄧˊ ㄐㄧㄣ", hint: "可以拉得長長、放手會彈回去的小黃色彈性橡膠圈，用來綁便當盒", keyChar: "筋 (彈力韌帶)", meaning: "以天然或合成橡膠製成、具備強大拉伸彈力的環狀固定膠圈。", example: "值日生用一條紅色（橡皮筋）把批改好的數學習作整齊束好。", blankSentence: "整理散落的彩色色筆時，只要套上一根（   ）就能方便收納。" },
+            { id: 825, lesson: 8, word: "裝蒜", pinyin: "ㄓㄨㄤ ㄙㄨㄢˋ", hint: "明明打破花瓶的人就是他，卻睜大眼睛無辜說「啊？發生了什麼事嗎？」", keyChar: "蒜 (假裝糊塗)", meaning: "通俗俗語，指明知事實真相卻刻意裝糊塗、假裝毫不知情。", example: "明明是他把作業弄丟的，被老師問起時竟然還在（裝蒜）！", blankSentence: "事實證據擺在眼前，你就別再（  ）了，老實承認錯誤才能解決問題。" },
+            { id: 826, lesson: 8, word: "雞毛蒜皮", pinyin: "ㄐㄧ ㄇㄠˊ ㄙㄨㄢˋ ㄆㄧˊ", hint: "掉在地上的雞毛和剝下來的大蒜薄皮，比喻無足輕重、不值一提的小事", keyChar: "皮 (微末瑣屑)", meaning: "比喻極其微小、無關緊要且不值一提的瑣碎雜事。", example: "同學相處要大度包容，不要動不動就為了（雞毛蒜皮）的小事爭吵。", blankSentence: "鄰居之間應和睦互助，切莫因（    ）的瑣事鬧上法庭撕破臉。" },
+            { id: 827, lesson: 8, word: "彪形大漢", pinyin: "ㄅㄧㄠ ㄒㄧㄥˊ ㄉㄚˋ ㄏㄢˋ", hint: "身高兩米、滿身結實大肌肉、走路踩得地板砰砰響的威猛大壯漢", keyChar: "彪 (高大健壯)", meaning: "身材異常高大魁梧、體格壯碩雄健的壯漢男性。", example: "門口站著兩位身材魁梧的（彪形大漢），嚴密守護著展場貴賓的安全。", blankSentence: "那位（    ）力大無窮，一個人就能扛起兩袋百公斤的米袋。" },
+            { id: 828, lesson: 8, word: "鋪天蓋地", pinyin: "ㄆㄨ ㄊㄧㄢ ㄍㄞˋ ㄉㄧˋ", hint: "沙漠大沙暴來襲，黃沙像巨大厚毯子把整個天空和大地全部遮蔽住", keyChar: "蓋 (籠罩覆蓋)", meaning: "鋪滿天空遮蔽大地，形容來勢浩大、聲勢無比磅礴遮天蔽日之貌。", example: "強烈寒流來襲，一場（鋪天蓋地）的大暴雪迅速覆蓋了整座山城。", blankSentence: "新電影上映前，電視與網路上出現了（    ）的宣傳廣告。" },
+            { id: 829, lesson: 8, word: "膝蓋僵硬", pinyin: "ㄒㄧ ㄍㄞˋ ㄐㄧㄤ ㄧㄥˋ", hint: "冬天在寒風中站太久腿彎不下去，膝關節卡卡像沒塗潤滑油的生鏽鉸鏈", keyChar: "僵 (不靈活僵滯)", meaning: "膝關節因受寒、年老退化或缺乏運動而感到活動不靈活生硬。", example: "爺爺冬天清晨起床時常感到（膝蓋僵硬），要先輕柔活動伸展。", blankSentence: "久坐電腦前超過三小時，起身時常會覺得下肢發麻、（    ）。" },
+            { id: 830, lesson: 8, word: "不勝唏噓", pinyin: "ㄅㄨˋ ㄕㄥˋ ㄒㄧ ㄒㄩ", hint: "看著昔日繁華的老遊樂園如今雜草叢生變廢墟，忍不住長長嘆了一口氣", keyChar: "噓 (嘆息哀傷)", meaning: "內心無限感慨悲傷，禁不住長吁短嘆。", example: "看到昔日風光的世界冠軍如今流落街頭，令人（不勝唏噓）。", blankSentence: "這座繁榮百年的淘金小鎮如今淪為寂靜鬼城，見者無不（    ）。" },
+            { id: 831, lesson: 8, word: "噓寒問暖", pinyin: "ㄒㄩ ㄏㄢˊ ㄨㄣˋ ㄋㄨㄢˇ", hint: "生病躺在床上時，媽媽摸摸額頭端熱粥、溫柔問你「會不會冷？有沒有好一點？」", keyChar: "噓 (呵氣關懷)", meaning: "形容待人親切熱情、關懷備至，隨時詢問生活起居安危。", example: "導師對住校生總是（噓寒問暖），讓離家的孩子感受到家的溫暖。", blankSentence: "志工每週定期探訪獨居老人，親切地（    ），陪伴他們談天。" },
+            { id: 832, lesson: 8, word: "椒鹽口味", pinyin: "ㄐㄧㄠ ㄧㄢˊ ㄎㄡˇ ㄨㄟˋ", hint: "香脆鹽酥雞撒上胡椒粉與細鹽，吃起來鹹鹹香香帶點微麻的美味口感", keyChar: "椒 (胡椒花椒)", meaning: "以炒熟花椒或胡椒搭配食鹽調製而成的香麻鹹香調味風味。", example: "剛炸好的杏鮑菇撒上特調（椒鹽口味）粉，外酥內嫩鹹香夠味。", blankSentence: "夜市裡最受歡迎的炸魷魚就是香濃的（    ），令人垂涎三尺。" },
+
+            // ================= 第 9 課：聯絡簿成語精選（37 詞） =================
             { id: 801, lesson: 8, word: "疲於奔命", pinyin: "ㄆㄧˊ ㄩˊ ㄅㄣ ㄇㄧㄥˋ", hint: "東邊跑完又被催著趕去西邊，整天像陀螺轉個不停、累到快虛脫", keyChar: "奔 (奔波勞碌)", meaning: "事情繁多奔波勞累，弄得精疲力竭、應接不暇。", example: "這幾天家裡有事加上準備段考，讓他（疲於奔命）、體力透支。", blankSentence: "為了趕在截止日前交件，團隊成員連續加班，個個（　　　　）。" },
             { id: 802, lesson: 8, word: "孜孜不倦", pinyin: "ㄗ ㄗ ㄅㄨˋ ㄐㄩㄢˋ", hint: "書桌前小檯燈亮到深夜，翻開厚厚的大字典一頁一頁讀得津津有味", keyChar: "孜 (勤勉努力)", meaning: "指勤勉努力，絲毫不懈怠厭倦。", example: "林同學憑著（孜孜不倦）的求學精神，成績始終名列前茅。", blankSentence: "科學家在實驗室裡（　　　　）地鑽研，終於研發出新型疫苗。" },
             { id: 803, lesson: 8, word: "如願以償", pinyin: "ㄖㄨˊ ㄩㄢˋ ㄧˇ ㄔㄤˊ", hint: "許願吹熄生日蛋糕蠟燭，心裡最想要的遙控小賽車真的抱在懷裡了", keyChar: "償 (實現滿足)", meaning: "心願得到實現滿足。", example: "經過刻苦的訓練，哥哥終於（如願以償）考上理想的學校。", blankSentence: "他在全國繪畫比賽中勇奪特優，總算（　　　　）。" },
@@ -821,7 +856,9 @@
             "臨深履薄": "臨深旅博",         // 履：審定三聲 ㄌㄩˇ，薄：審定二聲 ㄅㄛˊ
             "身世顯赫": "身世顯賀",         // 赫：審定四聲 ㄏㄜˋ
             "疲於奔命": "疲於奔命",         // 奔：奔波審定一聲 ㄅㄣ
-            "得不償失": "得不常失"          // 償：審定二聲 ㄔㄤˊ
+            "得不償失": "得不常失",         // 償：審定二聲 ㄔㄤˊ
+            "不勝唏噓": "不生稀噓",         // 勝：承受之意，教育部審定平聲 ㄕㄥ，防 TTS 念四聲 ㄕㄥˋ
+            "離鄉背井": "離鄉倍井"         // 背：審定四聲 ㄅㄟˋ            
         };
 
         function getMoe108PhoneticText(rawText) {
