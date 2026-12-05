@@ -175,14 +175,14 @@
                         </div>
                         <div>
                             <div class="flex items-center space-x-2">
-                                <h3 class="text-lg sm:text-xl font-black tracking-wide">貓頭鷹博士 · AI 國語線上查詢</h3>
-                                <span class="bg-white text-amber-700 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">即問即答</span>
+                                <h3 class="text-lg sm:text-xl font-black tracking-wide">貓頭鷹博士 · 教育部線上字典</h3>
+                                <span class="bg-white text-amber-700 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">官方權威</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-amber-50 mt-1">遇到不懂的詞語、造句或成語典故？點我直接向貓頭鷹博士提問！</p>
+                            <p class="text-xs sm:text-sm text-amber-50 mt-1">遇到不懂的詞語、造句或生字？點我開啟教育部教育百科，向貓頭鷹博士提問！</p>
                         </div>
                     </div>
                     <div class="hidden sm:flex items-center space-x-1.5 bg-white/25 px-4 py-2 rounded-xl text-xs font-black backdrop-blur-sm">
-                        <span>開啟查詢</span>
+                        <span>前往查詢</span>
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </div>
                 </div>
@@ -1648,122 +1648,12 @@
         }
 
         /* -------------------------------------------------------------
-           7.1 貓頭鷹博士 AI 查詢控制器
+           7.1 貓頭鷹博士 AI 查詢控制器 (在新分頁安全開啟教育部官方教育百科)
            ------------------------------------------------------------- */
         function openOwlDoctor() {
-            const modal = document.getElementById('owl-doctor-modal');
-            const frame = document.getElementById('owl-doctor-frame');
-            if (modal && frame) {
-                // 指向教育部教育百科官方正式站（已內建貓頭鷹博士 AI 模式）
-                if (!frame.src || frame.src === 'about:blank' || !frame.src.includes('pedia.cloud.edu.tw')) {
-                    frame.src = 'https://pedia.cloud.edu.tw';
-                }
-                modal.classList.remove('hidden');
-                playTone(550, 'sine', 0.08);
-            }
-        }
-
-        function closeOwlDoctor() {
-            const modal = document.getElementById('owl-doctor-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                playTone(380, 'sine', 0.05);
-            }
-        }
-
-        function showUpdateToast(msg, iconClass = "fa-solid fa-circle-check text-emerald-400", duration = 2500) {
-            const toast = document.getElementById('update-toast');
-            const icon = document.getElementById('update-toast-icon');
-            const text = document.getElementById('update-toast-msg');
-
-            icon.className = iconClass + " text-xl";
-            text.innerText = msg;
-
-            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-            }, duration);
-        }
-
-        async function checkForUpdates(manual = false) {
-            if (isUpdating) return;
-            isUpdating = true;
-
-            const icon = document.getElementById('update-icon');
-            const text = document.getElementById('update-text');
-            if (icon) icon.classList.add('fa-spin');
-            if (text) text.innerText = "檢查中...";
-
-            try {
-                // 帶上時間戳記向伺服器發送 HEAD 請求，避開 iPad 本地 Cache
-                const response = await fetch(window.location.href, {
-                    method: 'HEAD',
-                    cache: 'no-store',
-                    headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
-                });
-
-                const currentETag = response.headers.get('ETag') || response.headers.get('Last-Modified');
-                const storedETag = localStorage.getItem('app_page_version');
-
-                if (storedETag && currentETag && storedETag !== currentETag) {
-                    // 偵測到後台有新推送
-                    localStorage.setItem('app_page_version', currentETag);
-                    showUpdateToast("發現最新題庫！正在為您同步載入...", "fa-solid fa-cloud-arrow-down text-sky-400", 1500);
-                    setTimeout(() => {
-                        window.location.reload(true);
-                    }, 1200);
-                } else {
-                    // 已是最新版
-                    if (currentETag) localStorage.setItem('app_page_version', currentETag);
-                    if (manual) {
-                        playTone(520, 'triangle', 0.1);
-                        showUpdateToast("目前已是最新詞庫版本！", "fa-solid fa-circle-check text-emerald-400");
-                    }
-                }
-            } catch (err) {
-                // 若網路環境或本地預覽不支援 HEAD，改為手動刷新快取
-                if (manual) {
-                    showUpdateToast("正在強制重新載入最新頁面...", "fa-solid fa-arrows-rotate text-amber-400", 1500);
-                    setTimeout(() => {
-                        window.location.reload(true);
-                    }, 1000);
-                }
-            } finally {
-                isUpdating = false;
-                if (icon) icon.classList.remove('fa-spin');
-                if (text) text.innerText = "檢查更新";
-            }
-        }
-
-        window.onload = function() {
-            document.getElementById('star-count').innerText = totalStars;
-            // 進入遊戲時在背景自動檢查一次更新
-            setTimeout(() => { checkForUpdates(false); }, 1500);
-        };/* -------------------------------------------------------------
-           7.1 貓頭鷹博士 AI 查詢控制器
-           ------------------------------------------------------------- */
-        function openOwlDoctor() {
-            const modal = document.getElementById('owl-doctor-modal');
-            const frame = document.getElementById('owl-doctor-frame');
-            if (modal && frame) {
-                // 指向教育部教育百科官方正式站（已內建貓頭鷹博士 AI 模式）
-                if (!frame.src || frame.src === 'about:blank' || !frame.src.includes('pedia.cloud.edu.tw')) {
-                    frame.src = 'https://pedia.cloud.edu.tw';
-                }
-                modal.classList.remove('hidden');
-                playTone(550, 'sine', 0.08);
-            }
-        }
-
-        function closeOwlDoctor() {
-            const modal = document.getElementById('owl-doctor-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                playTone(380, 'sine', 0.05);
-            }
+            playTone(550, 'sine', 0.08);
+            // 由於教育部官網安全政策禁止 iframe 內嵌，直接在新分頁開啟最穩定流暢
+            window.open('https://pedia.cloud.edu.tw', '_blank', 'noopener,noreferrer');
         }
 
         function showUpdateToast(msg, iconClass = "fa-solid fa-circle-check text-emerald-400", duration = 2500) {
